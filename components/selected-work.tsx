@@ -11,10 +11,10 @@ import { cn } from '@/lib/utils'
 
 const layout = [
   { col: 'lg:col-span-12', aspect: 'aspect-[4/3] md:aspect-[21/9]' },
-  { col: 'lg:col-span-7', aspect: 'aspect-[4/3]' },
-  { col: 'lg:col-span-5 lg:mt-24', aspect: 'aspect-[4/5]' },
-  { col: 'lg:col-span-5', aspect: 'aspect-[4/5]' },
-  { col: 'lg:col-span-7 lg:mt-24', aspect: 'aspect-[4/3]' },
+  { col: 'lg:col-span-7', aspect: 'aspect-[16/10]' },
+  { col: 'lg:col-span-5 lg:mt-16', aspect: 'aspect-[4/3]' },
+  { col: 'lg:col-span-5', aspect: 'aspect-[4/3]' },
+  { col: 'lg:col-span-7 lg:mt-16', aspect: 'aspect-[16/10]' },
 ]
 
 function ProjectCard({

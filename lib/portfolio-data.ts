@@ -89,6 +89,48 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: 'Zilantro AI',
+    subtitle: 'Website UI Design',
+    categories: ['UI/UX Design', 'Website Design'],
+    description:
+      'A modern AI platform website featuring a conversion-focused home page and an interactive visual gallery experience.',
+    image: '/projects/zilantro-home.png',
+    imageAlt: 'Zilantro AI website home page design preview',
+    href: '/website_design/zilantro Home Page (1).pdf',
+    liveUrl: 'https://www.zilantro.ai/',
+    year: '2026',
+    designs: [
+      {
+        label: 'Home Page',
+        image: '/projects/zilantro-home.png',
+        pdfUrl: '/website_design/zilantro Home Page (1).pdf',
+      },
+      {
+        label: 'Gallery Page',
+        image: '/projects/zilantro-gallery.png',
+        pdfUrl: '/website_design/zilantro Gellary Page (2).pdf',
+      },
+    ],
+  },
+  {
+    title: 'Graphic Portfolio 2026',
+    subtitle: 'Branding & Digital Creatives',
+    categories: ['Graphic Design', 'Branding', 'Digital Design'],
+    description:
+      'A curated 2026 graphic design showcase featuring gaming banners, promotional campaigns, logo marks, and high-impact digital creatives.',
+    image: '/projects/graphic-portfolio-2026-cover.png',
+    imageAlt: 'Graphic Portfolio 2026 — Caterspoint and branding creatives',
+    href: '/graphic_design/2026 graphic portfolio.pdf',
+    year: '2026',
+    designs: [
+      {
+        label: 'Showcase',
+        image: '/projects/graphic-portfolio-2026.png',
+        pdfUrl: '/graphic_design/2026 graphic portfolio.pdf',
+      },
+    ],
+  },
+  {
     title: 'Gaming Dashboard',
     subtitle: 'UI Design',
     categories: ['Product Design', 'Dashboard UI'],
@@ -98,6 +140,30 @@ export const projects: Project[] = [
     imageAlt: 'Dark gaming admin dashboard with player statistics and leaderboards',
     href: 'https://www.behance.net/',
     year: '2025',
+  },
+  {
+    title: 'Palms & Pebbles',
+    subtitle: 'Website & Mobile UI Design',
+    categories: ['UI/UX Design', 'Website Design'],
+    description:
+      'A responsive hospitality and lifestyle website crafted for both desktop and mobile experiences with warm visual storytelling and intuitive navigation.',
+    image: '/projects/palms-and-pebbles.png',
+    imageAlt: 'Palms & Pebbles website design preview',
+    href: '/website_design/palm and pebbles (1).pdf',
+    liveUrl: 'https://www.palmsandpebbles.com/#about',
+    year: '2026',
+    designs: [
+      {
+        label: 'Desktop',
+        image: '/projects/palms-and-pebbles.png',
+        pdfUrl: '/website_design/palm and pebbles (1).pdf',
+      },
+      {
+        label: 'Mobile',
+        image: '/projects/palms-and-pebbles-mobile.png',
+        pdfUrl: '/website_design/palm and pebbles Mobile (1).pdf',
+      },
+    ],
   },
   {
     title: 'Caterspoint',
