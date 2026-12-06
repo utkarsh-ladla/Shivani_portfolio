@@ -12,6 +12,10 @@ export function HeroParallax({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         if (ref.current) {
+          if (window.innerWidth < 1024) {
+            ref.current.style.transform = ''
+            return
+          }
           ref.current.style.transform = `translate3d(0, ${window.scrollY * 0.18}px, 0)`
         }
       })

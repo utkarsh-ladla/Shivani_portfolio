@@ -23,20 +23,25 @@ export function Expertise() {
               const Icon = icons[item.icon]
               return (
                 <Reveal as="li" key={item.title} delay={i * 100}>
-                  <article className="group relative flex h-full min-h-80 flex-col justify-between gap-10 overflow-hidden rounded-[2rem] border border-border p-8 transition-all duration-500 hover:-translate-y-2 hover:border-ink hover:bg-ink">
-                    <div className="flex items-start justify-between">
-                      <span className="flex size-14 items-center justify-center rounded-2xl bg-secondary text-ink transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
-                        <Icon className="size-6" />
+                  <article className="group relative flex h-full flex-row items-start gap-4 overflow-hidden rounded-2xl border border-border p-5 transition-all duration-500 hover:-translate-y-2 hover:border-ink hover:bg-ink sm:min-h-80 sm:flex-col sm:justify-between sm:gap-10 sm:rounded-[2rem] sm:p-8">
+                    <div className="flex shrink-0 items-start justify-between sm:w-full">
+                      <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-ink transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14 sm:rounded-2xl">
+                        <Icon className="size-5 sm:size-6" />
                       </span>
-                      <span className="font-display text-sm font-medium text-muted-foreground transition-colors duration-500 group-hover:text-lavender">
+                      <span className="hidden font-display text-sm font-medium text-muted-foreground transition-colors duration-500 group-hover:text-lavender sm:inline">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                     </div>
-                    <div className="flex flex-col gap-3">
-                      <h3 className="font-display text-2xl font-semibold tracking-tight text-ink transition-colors duration-500 group-hover:text-ink-foreground">
-                        {item.title}
-                      </h3>
-                      <p className="leading-relaxed text-muted-foreground transition-colors duration-500 group-hover:text-ink-foreground/70">
+                    <div className="flex flex-1 flex-col gap-1.5 sm:gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-display text-xl font-semibold tracking-tight text-ink transition-colors duration-500 group-hover:text-ink-foreground sm:text-2xl">
+                          {item.title}
+                        </h3>
+                        <span className="font-display text-xs font-medium text-muted-foreground transition-colors duration-500 group-hover:text-lavender sm:hidden">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground transition-colors duration-500 group-hover:text-ink-foreground/70 sm:text-base">
                         {item.description}
                       </p>
                     </div>

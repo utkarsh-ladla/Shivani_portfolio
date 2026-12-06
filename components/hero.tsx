@@ -15,11 +15,11 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-svh flex-col justify-center overflow-hidden px-4 pb-16 pt-32 md:px-8"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden px-4 pb-16 pt-24 md:px-8 md:pt-32"
     >
       <div aria-hidden="true" className="hero-wash pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-12">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col gap-8 lg:col-span-7">
           <p
             className="fade-up font-display text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground"
@@ -51,22 +51,22 @@ export function Hero() {
           </p>
 
           <div
-            className="fade-up flex flex-wrap items-center gap-3"
+            className="fade-up grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
             style={{ animationDelay: '900ms' }}
           >
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition-all duration-300 hover:gap-3 hover:bg-ink"
+              className="group inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-3 text-[13px] font-semibold text-primary-foreground transition-all duration-300 hover:bg-ink sm:min-h-0 sm:gap-2 sm:px-7 sm:py-4 sm:text-base sm:hover:gap-3"
             >
               Explore My Work
-              <ArrowDownRight className="size-5 transition-transform duration-300 group-hover:rotate-[-45deg]" />
+              <ArrowDownRight className="size-4 shrink-0 transition-transform duration-300 group-hover:rotate-[-45deg] sm:size-5" />
             </a>
             <a
               href={profile.resumeUrl}
               download
-              className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ink-foreground"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-ink/20 px-3 py-3 text-[13px] font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-ink-foreground sm:min-h-0 sm:gap-2 sm:px-7 sm:py-4 sm:text-base"
             >
-              <Download className="size-4" />
+              <Download className="size-4 shrink-0" />
               Download Resume
             </a>
           </div>

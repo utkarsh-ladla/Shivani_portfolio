@@ -42,13 +42,13 @@ export function About() {
             </p>
           </Reveal>
 
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {highlights.map((item, i) => (
               <Reveal as="li" key={item.title} delay={250 + i * 100}>
-                <div className="group flex h-full flex-col gap-6 rounded-3xl border border-border p-6 transition-colors duration-500 hover:border-primary hover:bg-ink">
-                  <item.icon className="size-6 text-primary transition-transform duration-500 group-hover:rotate-12" />
-                  <div className="flex flex-col gap-1">
-                    <p className="font-display text-xl font-semibold text-ink transition-colors duration-500 group-hover:text-ink-foreground">
+                <div className="group flex h-full flex-row items-center gap-4 rounded-2xl border border-border p-4 transition-colors duration-500 hover:border-primary hover:bg-ink sm:flex-col sm:items-start sm:gap-6 sm:rounded-3xl sm:p-6">
+                  <item.icon className="size-6 shrink-0 text-primary transition-transform duration-500 group-hover:rotate-12" />
+                  <div className="flex flex-col gap-0.5 sm:gap-1">
+                    <p className="font-display text-lg font-semibold text-ink transition-colors duration-500 group-hover:text-ink-foreground sm:text-xl">
                       {item.title}
                     </p>
                     <p className="text-sm text-muted-foreground transition-colors duration-500 group-hover:text-lavender">
