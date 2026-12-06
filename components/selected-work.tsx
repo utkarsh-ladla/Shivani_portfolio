@@ -1,5 +1,8 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Globe, Monitor, Tablet, X } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 import { projects, type Project } from '@/lib/portfolio-data'
@@ -13,15 +16,20 @@ const layout = [
   { col: 'lg:col-span-7 lg:mt-24', aspect: 'aspect-[4/3]' },
 ]
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({
+  project,
+  index,
+  onOpenDesign,
+}: {
+  project: Project
+  index: number
+  onOpenDesign: (project: Project) => void
+}) {
   const { aspect } = layout[index % layout.length]
-  return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col gap-6 focus-visible:outline-none"
-    >
+  const hasDesigns = Boolean(project.designs?.length)
+
+  const cardInner = (
+    <>
       <div
         className={cn(
           'relative overflow-hidden rounded-[2rem] bg-ink-foreground/5 ring-primary ring-offset-4 ring-offset-ink group-focus-visible:ring-2',
@@ -33,11 +41,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           alt={project.imageAlt}
           fill
           sizes={index === 0 ? '100vw' : '(min-width: 1024px) 55vw, 100vw'}
-          className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+          style={{ objectPosition: 'top center' }}
+          className="object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/30" />
         <span className="absolute bottom-6 right-6 inline-flex translate-y-4 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-          View Project
+          {hasDesigns ? 'Preview Design' : 'View Project'}
           <ArrowUpRight className="size-4" />
         </span>
       </div>
@@ -60,11 +69,71 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </h3>
         <p className="max-w-2xl leading-relaxed text-ink-foreground/70">{project.description}</p>
       </div>
+    </>
+  )
+
+  if (hasDesigns) {
+    return (
+      <div className="group flex w-full flex-col gap-6">
+        <button
+          type="button"
+          onClick={() => onOpenDesign(project)}
+          className="flex w-full cursor-pointer flex-col gap-6 text-left focus-visible:outline-none"
+        >
+          {cardInner}
+        </button>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors duration-300 hover:bg-lavender hover:text-ink"
+          >
+            <Globe className="size-4" />
+            Go Live
+            <ArrowUpRight className="size-4" />
+          </a>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col gap-6 focus-visible:outline-none"
+    >
+      {cardInner}
     </a>
   )
 }
 
 export function SelectedWork() {
+  const [activeProject, setActiveProject] = useState<Project | null>(null)
+  const [activeTab, setActiveTab] = useState(0)
+
+  useEffect(() => {
+    if (!activeProject) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProject(null)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activeProject])
+
+  const openDesign = (project: Project) => {
+    setActiveTab(0)
+    setActiveProject(project)
+  }
+
+  const activeDesign = activeProject?.designs?.[activeTab] ?? activeProject?.designs?.[0]
+
   return (
     <section id="work" className="rounded-t-[2.5rem] bg-ink px-4 py-24 text-ink-foreground md:px-8 md:py-32">
       <div className="mx-auto flex max-w-7xl flex-col gap-16">
@@ -86,11 +155,108 @@ export function SelectedWork() {
         <ul className="grid gap-x-8 gap-y-16 lg:grid-cols-12">
           {projects.map((project, i) => (
             <Reveal as="li" key={project.title} delay={(i % 2) * 120} className={layout[i % layout.length].col}>
-              <ProjectCard project={project} index={i} />
+              <ProjectCard project={project} index={i} onOpenDesign={openDesign} />
             </Reveal>
           ))}
         </ul>
       </div>
+
+      {activeProject && activeDesign && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeProject.title} design preview`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/85 p-3 backdrop-blur-md md:p-6"
+          onClick={() => setActiveProject(null)}
+        >
+          <div
+            className="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-ink-foreground/15 bg-ink shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-foreground/10 px-5 py-4">
+              <div>
+                <h3 className="font-display text-lg font-semibold text-ink-foreground md:text-xl">
+                  {activeProject.title}
+                  <span className="text-ink-foreground/50"> — {activeProject.subtitle}</span>
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {activeProject.designs && activeProject.designs.length > 1 && (
+                  <div className="flex items-center rounded-full border border-ink-foreground/15 bg-ink-foreground/5 p-1">
+                    {activeProject.designs.map((design, idx) => (
+                      <button
+                        key={design.label}
+                        type="button"
+                        onClick={() => setActiveTab(idx)}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+                          activeTab === idx
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-ink-foreground/70 hover:text-ink-foreground',
+                        )}
+                      >
+                        {design.label === 'Tablet' ? (
+                          <Tablet className="size-3.5" />
+                        ) : (
+                          <Monitor className="size-3.5" />
+                        )}
+                        {design.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-lavender hover:text-ink"
+                  >
+                    <Globe className="size-3.5" />
+                    Go Live
+                  </a>
+                )}
+
+                <a
+                  href={activeDesign.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-foreground/15 px-4 py-2 text-xs font-medium text-lavender transition-colors hover:border-lavender hover:bg-lavender hover:text-ink"
+                >
+                  Open PDF
+                  <ExternalLink className="size-3.5" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close preview"
+                  className="inline-flex size-9 items-center justify-center rounded-full border border-ink-foreground/15 text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10 hover:text-ink-foreground"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-ink-foreground/5 p-4 md:p-6">
+              <div
+                className={cn(
+                  'mx-auto overflow-hidden rounded-2xl border border-ink-foreground/10 bg-white shadow-xl',
+                  activeDesign.label === 'Tablet' ? 'max-w-2xl' : 'max-w-5xl',
+                )}
+              >
+                <img
+                  src={activeDesign.image}
+                  alt={`${activeProject.title} ${activeDesign.label} design`}
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

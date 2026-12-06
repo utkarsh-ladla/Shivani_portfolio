@@ -12,7 +12,7 @@ export const profile = {
 }
 
 export const socialLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shivani-281b451b1/' },
   { label: 'Behance', href: 'https://www.behance.net/' },
   { label: 'Portfolio', href: 'https://www.behance.net/' },
 ]
@@ -26,6 +26,12 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
+export type ProjectDesign = {
+  label: string
+  image: string
+  pdfUrl: string
+}
+
 export type Project = {
   title: string
   subtitle: string
@@ -34,7 +40,9 @@ export type Project = {
   image: string
   imageAlt: string
   href: string
+  liveUrl?: string
   year: string
+  designs?: ProjectDesign[]
 }
 
 export const projects: Project[] = [
@@ -45,9 +53,16 @@ export const projects: Project[] = [
     description:
       'A modern agency website experience focused on visual storytelling, intuitive navigation, service presentation, and brand consistency.',
     image: '/projects/loosers-agency.png',
-    imageAlt: 'Loosers Marketing Agency website shown on desktop and mobile',
-    href: 'https://www.behance.net/',
+    imageAlt: 'Loosers Marketing Agency website design preview',
+    href: '/website_design/LOOSERS.pdf',
     year: '2026',
+    designs: [
+      {
+        label: 'Desktop',
+        image: '/projects/loosers-agency.png',
+        pdfUrl: '/website_design/LOOSERS.pdf',
+      },
+    ],
   },
   {
     title: 'BIM Modeling',
@@ -56,9 +71,22 @@ export const projects: Project[] = [
     description:
       'A structured website concept for an engineering and BIM services brand, featuring service cards, project showcases, company highlights, and clear navigation.',
     image: '/projects/bim-modeling.png',
-    imageAlt: 'BIM Modeling website interface shown on laptop and tablet',
-    href: 'https://www.behance.net/',
+    imageAlt: 'BIM Modeling website interface design preview',
+    href: '/website_design/BMSI Home (1).pdf',
+    liveUrl: 'https://bmsi.ai/',
     year: '2026',
+    designs: [
+      {
+        label: 'Desktop',
+        image: '/projects/bim-modeling.png',
+        pdfUrl: '/website_design/BMSI Home (1).pdf',
+      },
+      {
+        label: 'Tablet',
+        image: '/projects/bim-modeling-tablet.png',
+        pdfUrl: '/website_design/Bmsi  TAblet.pdf',
+      },
+    ],
   },
   {
     title: 'Gaming Dashboard',
