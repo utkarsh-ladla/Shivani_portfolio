@@ -20,8 +20,8 @@ export const socialLinks = [
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#work' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -162,6 +162,44 @@ export const projects: Project[] = [
         label: 'Mobile',
         image: '/projects/palms-and-pebbles-mobile.png',
         pdfUrl: '/website_design/palm and pebbles Mobile (1).pdf',
+      },
+    ],
+  },
+  {
+    title: 'Brand & Logo Identity',
+    subtitle: 'Logo Design Collection',
+    categories: ['Logo', 'Branding'],
+    description:
+      'Custom brand marks and visual identities designed for Loosers, Bare, DJ, OFI, and Successive.',
+    image: '/projects/company-logos-cover.png',
+    imageAlt: 'Collection of company logos: Loosers, Bare, DJ, OFI, and Successive',
+    href: '/company_logo/ofi_logo.pdf',
+    year: '2026',
+    designs: [
+      {
+        label: 'Loosers',
+        image: '/company_logo/LOOSERS Navy and Orange Logo.png',
+        pdfUrl: '/company_logo/LOOSERS Navy and Orange Logo.png',
+      },
+      {
+        label: 'Bare',
+        image: '/company_logo/bare_logo.jpeg',
+        pdfUrl: '/company_logo/bare_logo.jpeg',
+      },
+      {
+        label: 'DJ',
+        image: '/company_logo/Dj.jpeg',
+        pdfUrl: '/company_logo/Dj.jpeg',
+      },
+      {
+        label: 'OFI',
+        image: '/company_logo/ofi_logo.png',
+        pdfUrl: '/company_logo/ofi_logo.pdf',
+      },
+      {
+        label: 'Successive',
+        image: '/company_logo/successive.jpeg',
+        pdfUrl: '/company_logo/successive.jpeg',
       },
     ],
   },

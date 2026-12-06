@@ -154,11 +154,67 @@ export function SelectedWork() {
         </div>
 
         <ul className="grid gap-x-8 gap-y-16 lg:grid-cols-12">
-          {projects.map((project, i) => (
-            <Reveal as="li" key={project.title} delay={(i % 2) * 120} className={layout[i % layout.length].col}>
-              <ProjectCard project={project} index={i} onOpenDesign={openDesign} />
-            </Reveal>
-          ))}
+          {projects.map((project, i) => {
+            const isLogoStrip = project.title === 'Brand & Logo Identity' && project.designs?.length
+            if (isLogoStrip) {
+              return (
+                <Reveal as="li" key={project.title} delay={(i % 2) * 120} className="lg:col-span-12">
+                  <div className="flex flex-col gap-6 rounded-[2rem] border border-ink-foreground/10 bg-ink-foreground/[0.03] p-6 md:p-8">
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                      {project.designs!.map((logo, idx) => (
+                        <button
+                          key={logo.label}
+                          type="button"
+                          onClick={() => {
+                            setActiveTab(idx)
+                            setActiveProject(project)
+                          }}
+                          className="group relative flex aspect-[3/2] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-ink-foreground/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <Image
+                            src={logo.image}
+                            alt={`${logo.label} logo`}
+                            fill
+                            sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw"
+                            className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-col gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {project.categories.map((cat) => (
+                          <span
+                            key={cat}
+                            className="rounded-full border border-ink-foreground/15 px-3 py-1 text-xs font-medium text-lavender"
+                          >
+                            {cat}
+                          </span>
+                        ))}
+                        <span className="ml-auto font-display text-sm text-ink-foreground/60">
+                          {project.year}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-ink-foreground md:text-3xl">
+                        {project.title}
+                        <span className="text-ink-foreground/50"> — {project.subtitle}</span>
+                      </h3>
+                      <p className="max-w-3xl leading-relaxed text-ink-foreground/70">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              )
+            }
+
+            return (
+              <Reveal as="li" key={project.title} delay={(i % 2) * 120} className={layout[i % layout.length].col}>
+                <ProjectCard project={project} index={i} onOpenDesign={openDesign} />
+              </Reveal>
+            )
+          })}
         </ul>
 
         <Reveal className="flex justify-center pt-4">
@@ -255,13 +311,21 @@ export function SelectedWork() {
               <div
                 className={cn(
                   'mx-auto overflow-hidden rounded-2xl border border-ink-foreground/10 bg-white shadow-xl',
-                  activeDesign.label === 'Tablet' ? 'max-w-2xl' : 'max-w-5xl',
+                  activeProject.title === 'Brand & Logo Identity'
+                    ? 'flex max-w-2xl items-center justify-center p-8 md:p-12'
+                    : activeDesign.label === 'Tablet'
+                      ? 'max-w-2xl'
+                      : 'max-w-5xl',
                 )}
               >
                 <img
                   src={activeDesign.image}
                   alt={`${activeProject.title} ${activeDesign.label} design`}
-                  className="h-auto w-full"
+                  className={cn(
+                    activeProject.title === 'Brand & Logo Identity'
+                      ? 'max-h-[65vh] w-auto max-w-full object-contain'
+                      : 'h-auto w-full',
+                  )}
                 />
               </div>
             </div>

@@ -323,13 +323,21 @@ export function ProjectsArchive() {
               <div
                 className={cn(
                   'mx-auto overflow-hidden rounded-2xl border border-ink-foreground/10 bg-white shadow-xl',
-                  activeDesign.label === 'Tablet' ? 'max-w-2xl' : 'max-w-5xl',
+                  activeProject.title === 'Brand & Logo Identity'
+                    ? 'flex max-w-2xl items-center justify-center p-8 md:p-12'
+                    : activeDesign.label === 'Tablet'
+                      ? 'max-w-2xl'
+                      : 'max-w-5xl',
                 )}
               >
                 <img
                   src={activeDesign.image}
                   alt={`${activeProject.title} ${activeDesign.label} design`}
-                  className="h-auto w-full"
+                  className={cn(
+                    activeProject.title === 'Brand & Logo Identity'
+                      ? 'max-h-[65vh] w-auto max-w-full object-contain'
+                      : 'h-auto w-full',
+                  )}
                 />
               </div>
             </div>
