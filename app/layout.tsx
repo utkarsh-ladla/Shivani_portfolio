@@ -11,7 +11,7 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'Shivani Sinha — UI/UX & Graphic Designer',
+  title: 'Shivani Sinha - UI/UX & Graphic Designer',
   description:
     'Portfolio of Shivani Sinha, a UI/UX and Graphic Designer with 4+ years of experience crafting intuitive interfaces, websites, dashboards, and impactful visual identities.',
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Shivani Sinha' }],
   openGraph: {
-    title: 'Shivani Sinha — UI/UX & Graphic Designer',
+    title: 'Shivani Sinha -UI/UX & Graphic Designer',
     description: 'Designing digital experiences that inspire.',
     type: 'website',
     images: ['/profile/home_img.jpeg'],

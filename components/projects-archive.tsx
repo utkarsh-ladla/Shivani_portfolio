@@ -72,7 +72,7 @@ export function ProjectsArchive() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-16 md:px-8 md:py-24">
+      <main className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:gap-12 md:px-8 md:py-24">
         <div className="flex flex-col gap-6">
           <p className="font-display text-xs font-medium uppercase tracking-[0.3em] text-lavender">
             Project Archive
@@ -82,12 +82,12 @@ export function ProjectsArchive() {
             <span className="text-lavender">UI/UX, branding &amp; digital.</span>
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-ink-foreground/70">
-            Browse all projects by discipline — from website interfaces and product dashboards to
+            Browse all projects by discipline - from website interfaces and product dashboards to
             brand identities and campaign visuals.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {categoryFilters.map((filter) => {
             const count = projects.filter((p) => matchesFilter(p, filter.id)).length
             const isActive = selectedFilter === filter.id
@@ -97,7 +97,7 @@ export function ProjectsArchive() {
                 type="button"
                 onClick={() => setSelectedFilter(filter.id)}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-all duration-300',
+                  'inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-sm',
                   isActive
                     ? 'border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/25'
                     : 'border-ink-foreground/15 bg-ink-foreground/5 text-ink-foreground/75 hover:border-lavender/50 hover:text-ink-foreground',
@@ -106,7 +106,7 @@ export function ProjectsArchive() {
                 <span>{filter.label}</span>
                 <span
                   className={cn(
-                    'rounded-full px-2 py-0.5 text-xs',
+                    'hidden rounded-full px-2 py-0.5 text-xs sm:inline-block',
                     isActive ? 'bg-ink/25 text-primary-foreground' : 'bg-ink-foreground/10 text-lavender',
                   )}
                 >
@@ -191,7 +191,7 @@ export function ProjectsArchive() {
                     <div className="flex flex-col gap-2">
                       <h2 className="font-display text-xl font-semibold tracking-tight text-ink-foreground">
                         {project.title}
-                        <span className="text-ink-foreground/50"> — {project.subtitle}</span>
+                        <span className="text-ink-foreground/50"> -{project.subtitle}</span>
                       </h2>
                       <p className="text-sm leading-relaxed text-ink-foreground/70">
                         {project.description}
@@ -256,7 +256,7 @@ export function ProjectsArchive() {
               <div className="flex items-start justify-between gap-3 md:flex-1">
                 <h3 className="font-display text-base font-semibold text-ink-foreground sm:text-lg md:text-xl">
                   {activeProject.title}
-                  <span className="text-ink-foreground/50"> — {activeProject.subtitle}</span>
+                  <span className="text-ink-foreground/50"> -{activeProject.subtitle}</span>
                 </h3>
                 <button
                   type="button"

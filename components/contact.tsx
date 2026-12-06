@@ -1,13 +1,13 @@
-import { ArrowUpRight, AtSign, Briefcase, Globe, Mail, Palette } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowUpRight, Briefcase, Mail } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 import { CopyEmailButton } from '@/components/copy-email-button'
 import { profile, socialLinks } from '@/lib/portfolio-data'
 
-const socialIcons: Record<string, typeof Globe> = {
-  LinkedIn: AtSign,
-  Behance: Palette,
-  Portfolio: Briefcase,
+const socialLogos: Record<string, string> = {
+  LinkedIn: '/social/linkedin.svg',
+  Behance: '/social/behance.svg',
 }
 
 export function Contact() {
@@ -53,7 +53,7 @@ export function Contact() {
             <p className="font-display text-xs uppercase tracking-[0.25em] text-ink-foreground/60">Elsewhere</p>
             <ul className="flex flex-col">
               {socialLinks.map((link) => {
-                const Icon = socialIcons[link.label] ?? Globe
+                const logoSrc = socialLogos[link.label]
                 return (
                   <li key={link.label} className="border-b border-ink-foreground/15">
                     <a
@@ -63,8 +63,18 @@ export function Contact() {
                       className="group flex items-center justify-between py-4 font-display text-lg font-medium transition-colors hover:text-lavender md:py-5 md:text-2xl"
                     >
                       <span className="inline-flex items-center gap-3">
-                        <span className="flex size-9 items-center justify-center rounded-full border border-ink-foreground/15 bg-ink-foreground/5 text-lavender transition-colors group-hover:border-lavender/40 group-hover:bg-lavender group-hover:text-ink">
-                          <Icon className="size-4" />
+                        <span className="flex size-9 items-center justify-center rounded-full border border-ink-foreground/15 bg-ink-foreground/5 p-2 transition-colors group-hover:border-lavender/40 group-hover:bg-white">
+                          {logoSrc ? (
+                            <Image
+                              src={logoSrc}
+                              alt={`${link.label} logo`}
+                              width={20}
+                              height={20}
+                              className="size-5 object-contain"
+                            />
+                          ) : (
+                            <Briefcase className="size-4 text-amber-400 transition-colors group-hover:text-primary" />
+                          )}
                         </span>
                         {link.label}
                       </span>

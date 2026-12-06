@@ -66,7 +66,7 @@ function ProjectCard({
         </div>
         <h3 className="font-display text-2xl font-semibold tracking-tight text-ink-foreground md:text-3xl">
           {project.title}
-          <span className="text-ink-foreground/50"> — {project.subtitle}</span>
+          <span className="text-ink-foreground/50"> -{project.subtitle}</span>
         </h3>
         <p className="max-w-2xl leading-relaxed text-ink-foreground/70">{project.description}</p>
       </div>
@@ -198,7 +198,7 @@ export function SelectedWork() {
                       </div>
                       <h3 className="font-display text-2xl font-semibold tracking-tight text-ink-foreground md:text-3xl">
                         {project.title}
-                        <span className="text-ink-foreground/50"> — {project.subtitle}</span>
+                        <span className="text-ink-foreground/50"> -{project.subtitle}</span>
                       </h3>
                       <p className="max-w-3xl leading-relaxed text-ink-foreground/70">
                         {project.description}
@@ -244,7 +244,7 @@ export function SelectedWork() {
               <div className="flex items-start justify-between gap-3 md:flex-1">
                 <h3 className="font-display text-base font-semibold text-ink-foreground sm:text-lg md:text-xl">
                   {activeProject.title}
-                  <span className="text-ink-foreground/50"> — {activeProject.subtitle}</span>
+                  <span className="text-ink-foreground/50"> -{activeProject.subtitle}</span>
                 </h3>
                 <button
                   type="button"

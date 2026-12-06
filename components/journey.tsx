@@ -13,7 +13,7 @@ export function Journey() {
               Where I&apos;ve been <span className="text-primary">designing</span>.
             </h2>
             <p className="max-w-sm leading-relaxed text-muted-foreground">
-              Agency, product, and media teams — each shaping how I balance usability with strong
+              Agency, product, and media teams -each shaping how I balance usability with strong
               visual storytelling.
             </p>
           </Reveal>

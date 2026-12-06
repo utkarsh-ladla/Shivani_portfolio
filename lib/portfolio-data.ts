@@ -119,7 +119,7 @@ export const projects: Project[] = [
     description:
       'A curated 2026 graphic design showcase featuring gaming banners, promotional campaigns, logo marks, and high-impact digital creatives.',
     image: '/projects/graphic-portfolio-2026-cover.png',
-    imageAlt: 'Graphic Portfolio 2026 — Caterspoint and branding creatives',
+    imageAlt: 'Graphic Portfolio 2026 -Caterspoint and branding creatives',
     href: '/graphic_design/2026 graphic portfolio.pdf',
     year: '2026',
     designs: [
@@ -257,7 +257,7 @@ export const experience = [
   {
     company: 'Loosers Marketing Agency',
     role: 'UI/UX and Graphic Designer',
-    period: 'March 2026 — Present',
+    period: 'March 2026 -Present',
     summary:
       'Leading interface and visual design across client websites, brand systems, and campaigns.',
     points: [
@@ -270,7 +270,7 @@ export const experience = [
   {
     company: 'Gamemano Pvt. Ltd.',
     role: 'UI/UX Designer',
-    period: 'September 2023 — August 2025',
+    period: 'September 2023 -August 2025',
     summary: 'Designed web and product experiences for gaming platforms and internal tools.',
     points: [
       'Redesigned the company website with responsive UI, improving navigation and engagement by 40%.',
@@ -282,7 +282,7 @@ export const experience = [
   {
     company: 'Next Media',
     role: 'Graphic Designer',
-    period: 'September 2023 — August 2025',
+    period: 'September 2023 -August 2025',
     summary: 'Produced digital and print creatives for brand and promotional campaigns.',
     points: [
       'Designed digital and print creatives, social media graphics, banners, and campaign materials.',
@@ -318,7 +318,7 @@ export const skills = [
 ]
 
 export const certifications = [
-  'Figma UI/UX Design — IBM',
+  'Figma UI/UX Design -IBM',
   'Figma UI/UX Design Essentials',
   'Adobe Photoshop (Beginner)',
 ]
