@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowUpRight, ExternalLink, Globe, Monitor, Tablet, X } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
@@ -159,6 +160,16 @@ export function SelectedWork() {
             </Reveal>
           ))}
         </ul>
+
+        <Reveal className="flex justify-center pt-4">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-3 rounded-full border border-ink-foreground/20 bg-ink-foreground/5 px-8 py-4 font-display text-base font-semibold text-ink-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            View All Projects
+            <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </Reveal>
       </div>
 
       {activeProject && activeDesign && (
