@@ -1,0 +1,201 @@
+// Edit everything on the site from this file: links, projects, experience, and skills.
+
+export const profile = {
+  name: 'Shivani Sinha',
+  shortName: 'Shivani',
+  role: 'UI/UX & Graphic Designer',
+  email: 'shivani21019999@gmail.com',
+  phone: '+91 9546963010',
+  resumeUrl: '/shivani-sinha-resume.pdf',
+  currentCompany: 'Loosers Marketing Agency',
+}
+
+export const socialLinks = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'Behance', href: 'https://www.behance.net/' },
+  { label: 'Portfolio', href: 'https://www.behance.net/' },
+]
+
+export const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export type Project = {
+  title: string
+  subtitle: string
+  categories: string[]
+  description: string
+  image: string
+  imageAlt: string
+  href: string
+  year: string
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Loosers Marketing Agency',
+    subtitle: 'Website Redesign',
+    categories: ['UI/UX Design', 'Web Design'],
+    description:
+      'A modern agency website experience focused on visual storytelling, intuitive navigation, service presentation, and brand consistency.',
+    image: '/projects/loosers-agency.png',
+    imageAlt: 'Loosers Marketing Agency website shown on desktop and mobile',
+    href: 'https://www.behance.net/',
+    year: '2026',
+  },
+  {
+    title: 'BIM Modeling',
+    subtitle: 'Website UI Design',
+    categories: ['UI/UX Design', 'Website Design'],
+    description:
+      'A structured website concept for an engineering and BIM services brand, featuring service cards, project showcases, company highlights, and clear navigation.',
+    image: '/projects/bim-modeling.png',
+    imageAlt: 'BIM Modeling website interface shown on laptop and tablet',
+    href: 'https://www.behance.net/',
+    year: '2026',
+  },
+  {
+    title: 'Gaming Dashboard',
+    subtitle: 'UI Design',
+    categories: ['Product Design', 'Dashboard UI'],
+    description:
+      'A modern dashboard interface concept focusing on information architecture, usability, and a clean gaming-inspired visual language.',
+    image: '/projects/gaming-dashboard.png',
+    imageAlt: 'Dark gaming admin dashboard with player statistics and leaderboards',
+    href: 'https://www.behance.net/',
+    year: '2025',
+  },
+  {
+    title: 'Caterspoint',
+    subtitle: 'Healthy Food Brand',
+    categories: ['Graphic Design', 'Branding'],
+    description:
+      'A creative visual branding project featuring food promotions, social media campaigns, marketing creatives, and product-focused designs.',
+    image: '/projects/caterspoint.png',
+    imageAlt: 'Caterspoint healthy food brand social posts and brand cards',
+    href: 'https://www.behance.net/',
+    year: '2024',
+  },
+  {
+    title: 'Social Media & Brand Campaigns',
+    subtitle: 'Campaign Collection',
+    categories: ['Graphic Design', 'Visual Communication'],
+    description:
+      'A collection of creative campaigns, promotional graphics, and engaging brand communication.',
+    image: '/projects/social-campaigns.png',
+    imageAlt: 'Collage of social media campaign graphics and promotional posters',
+    href: 'https://www.behance.net/',
+    year: '2024',
+  },
+]
+
+export const expertise = [
+  {
+    title: 'UI/UX Design',
+    description:
+      'User research, wireframing, prototyping, user journeys, usability, and interface design.',
+    icon: 'pen',
+  },
+  {
+    title: 'Website Design',
+    description: 'Responsive websites, landing pages, web experiences, and design systems.',
+    icon: 'monitor',
+  },
+  {
+    title: 'Graphic Design',
+    description:
+      'Brand identity, marketing creatives, social media designs, and promotional campaigns.',
+    icon: 'palette',
+  },
+  {
+    title: 'Visual Design',
+    description:
+      'Typography, layouts, color systems, creative concepts, and visual storytelling.',
+    icon: 'type',
+  },
+] as const
+
+export const experience = [
+  {
+    company: 'Loosers Marketing Agency',
+    role: 'UI/UX and Graphic Designer',
+    period: 'March 2026 — Present',
+    summary:
+      'Leading interface and visual design across client websites, brand systems, and campaigns.',
+    points: [
+      'Design UI layouts, wireframes, and user-friendly interfaces.',
+      'Create graphics for social media, branding, and marketing campaigns.',
+      'Develop design concepts aligned with user needs and brand identity.',
+      'Use Figma and Adobe Creative Suite for UI and visual design.',
+    ],
+  },
+  {
+    company: 'Gamemano Pvt. Ltd.',
+    role: 'UI/UX Designer',
+    period: 'September 2023 — August 2025',
+    summary: 'Designed web and product experiences for gaming platforms and internal tools.',
+    points: [
+      'Redesigned the company website with responsive UI, improving navigation and engagement by 40%.',
+      'Designed admin dashboards and gaming interfaces using UX research, wireframes, and IA.',
+      'Created graphics for branding, social media, marketing campaigns, and digital promotions.',
+      'Collaborated with developers to ensure consistent UI and seamless user experiences.',
+    ],
+  },
+  {
+    company: 'Next Media',
+    role: 'Graphic Designer',
+    period: 'September 2023 — August 2025',
+    summary: 'Produced digital and print creatives for brand and promotional campaigns.',
+    points: [
+      'Designed digital and print creatives, social media graphics, banners, and campaign materials.',
+      'Applied typography, colour, and layout principles across brand touchpoints.',
+      'Worked with team members to understand briefs and deliver assets within timelines.',
+    ],
+  },
+]
+
+export const tools = [
+  { name: 'Figma', use: 'Interface & prototyping' },
+  { name: 'Framer', use: 'Interactive sites' },
+  { name: 'Webflow', use: 'No-code web builds' },
+  { name: 'Adobe Photoshop', use: 'Image & composition' },
+  { name: 'Adobe Illustrator', use: 'Vector & brand assets' },
+  { name: 'Canva', use: 'Rapid social content' },
+]
+
+export const skills = [
+  'User Research',
+  'Journey Mapping',
+  'Wireframing',
+  'Prototyping',
+  'Information Architecture',
+  'Visual Hierarchy',
+  'Typography',
+  'Brand Identity',
+  'Social Media Design',
+  'Campaign Design',
+  'Usability Testing',
+  'Design Systems',
+  'Accessibility (WCAG)',
+]
+
+export const certifications = [
+  'Figma UI/UX Design — IBM',
+  'Figma UI/UX Design Essentials',
+  'Adobe Photoshop (Beginner)',
+]
+
+export const processSteps = [
+  { title: 'Discover', description: 'Understanding the problem, audience, and requirements.' },
+  { title: 'Define', description: 'Structuring ideas, user flows, and design direction.' },
+  { title: 'Design', description: 'Creating wireframes, interfaces, and visual experiences.' },
+  {
+    title: 'Deliver',
+    description: 'Refining, prototyping, and collaborating towards the final outcome.',
+  },
+]
