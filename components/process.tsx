@@ -18,17 +18,22 @@ export function Process() {
             aria-hidden="true"
             className="process-line absolute left-0 right-0 top-7 hidden h-0.5 bg-gradient-to-r from-primary via-lavender to-primary lg:block"
           />
-          <ol className="relative grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="relative grid gap-4 md:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-8">
             {processSteps.map((step, i) => (
-              <li key={step.title} className="group flex flex-col gap-6">
-                <span className="flex size-14 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-lg font-bold text-ink transition-all duration-500 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+              <li
+                key={step.title}
+                className="group flex flex-row items-start gap-4 rounded-2xl border border-border/70 p-4 md:flex-col md:gap-6 md:rounded-none md:border-0 md:p-0"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-base font-bold text-ink transition-all duration-500 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground md:size-14 md:text-lg">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="flex flex-col gap-3">
-                  <h3 className="font-display text-3xl font-semibold tracking-tight text-ink">
+                <div className="flex flex-col gap-1 md:gap-3">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink md:text-3xl">
                     {step.title}
                   </h3>
-                  <p className="max-w-xs leading-relaxed text-muted-foreground">{step.description}</p>
+                  <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {step.description}
+                  </p>
                 </div>
               </li>
             ))}

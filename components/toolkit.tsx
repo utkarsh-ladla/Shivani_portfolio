@@ -80,22 +80,22 @@ export function Toolkit() {
           </h2>
         </Reveal>
 
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
           {tools.map((tool, i) => (
             <Reveal as="li" key={tool.name} delay={i * 70}>
-              <div className="group flex h-full flex-col gap-8 rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 p-5 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:border-primary hover:bg-primary">
-                <span className="flex size-12 items-center justify-center rounded-2xl border border-ink-foreground/10 bg-ink/80 p-2.5 transition-transform duration-500 group-hover:rotate-6">
+              <div className="group flex h-full flex-col gap-4 rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-4 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:border-primary hover:bg-primary sm:gap-8 sm:rounded-3xl sm:p-5">
+                <span className="flex size-10 items-center justify-center rounded-xl border border-ink-foreground/10 bg-ink/80 p-2 transition-transform duration-500 group-hover:rotate-6 sm:size-12 sm:rounded-2xl sm:p-2.5">
                   <Image
                     src={tool.logo}
                     alt={`${tool.name} logo`}
                     width={28}
                     height={28}
-                    className="size-7 object-contain"
+                    className="size-6 object-contain sm:size-7"
                   />
                 </span>
-                <div className="flex flex-col gap-1">
-                  <p className="font-display font-semibold">{tool.name}</p>
-                  <p className="text-sm text-ink-foreground/70 group-hover:text-ink-foreground">{tool.use}</p>
+                <div className="flex flex-col gap-0.5 sm:gap-1">
+                  <p className="font-display text-sm font-semibold sm:text-base">{tool.name}</p>
+                  <p className="text-xs text-ink-foreground/70 group-hover:text-ink-foreground sm:text-sm">{tool.use}</p>
                 </div>
               </div>
             </Reveal>

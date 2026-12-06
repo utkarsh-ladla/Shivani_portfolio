@@ -240,15 +240,23 @@ export function SelectedWork() {
             className="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-ink-foreground/15 bg-ink shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-foreground/10 px-5 py-4">
-              <div>
-                <h3 className="font-display text-lg font-semibold text-ink-foreground md:text-xl">
+            <div className="flex flex-col gap-3 border-b border-ink-foreground/10 px-4 py-3.5 md:flex-row md:items-center md:justify-between md:px-5 md:py-4">
+              <div className="flex items-start justify-between gap-3 md:flex-1">
+                <h3 className="font-display text-base font-semibold text-ink-foreground sm:text-lg md:text-xl">
                   {activeProject.title}
                   <span className="text-ink-foreground/50"> — {activeProject.subtitle}</span>
                 </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close preview"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/20 text-lavender transition-colors hover:bg-primary hover:text-primary-foreground md:hidden"
+                >
+                  <X className="size-4" />
+                </button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {activeProject.designs && activeProject.designs.length > 1 && (
                   <div className="flex items-center rounded-full border border-ink-foreground/15 bg-ink-foreground/5 p-1">
                     {activeProject.designs.map((design, idx) => (
@@ -300,7 +308,7 @@ export function SelectedWork() {
                   type="button"
                   onClick={() => setActiveProject(null)}
                   aria-label="Close preview"
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-ink-foreground/15 text-ink-foreground/80 transition-colors hover:bg-ink-foreground/10 hover:text-ink-foreground"
+                  className="hidden size-9 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/20 text-lavender transition-colors hover:bg-primary hover:text-primary-foreground md:inline-flex"
                 >
                   <X className="size-4" />
                 </button>

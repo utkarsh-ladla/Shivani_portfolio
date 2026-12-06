@@ -13,8 +13,8 @@ export const profile = {
 
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shivani-281b451b1/' },
-  { label: 'Behance', href: 'https://www.behance.net/' },
-  { label: 'Portfolio', href: 'https://www.behance.net/' },
+  { label: 'Behance', href: 'https://www.behance.net/shivanisinha13' },
+  { label: 'Portfolio', href: 'https://www.behance.net/shivanisinha13' },
 ]
 
 export const navLinks = [
