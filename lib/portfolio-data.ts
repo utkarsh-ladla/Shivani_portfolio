@@ -7,6 +7,7 @@ export const profile = {
   email: 'shivani21019999@gmail.com',
   phone: '+91 9546963010',
   resumeUrl: '/shivani-sinha-resume.pdf',
+  heroImage: '/profile/home_img.jpeg',
   currentCompany: 'Loosers Marketing Agency',
 }
 
@@ -160,12 +161,12 @@ export const experience = [
 ]
 
 export const tools = [
-  { name: 'Figma', use: 'Interface & prototyping' },
-  { name: 'Framer', use: 'Interactive sites' },
-  { name: 'Webflow', use: 'No-code web builds' },
-  { name: 'Adobe Photoshop', use: 'Image & composition' },
-  { name: 'Adobe Illustrator', use: 'Vector & brand assets' },
-  { name: 'Canva', use: 'Rapid social content' },
+  { name: 'Figma', use: 'Interface & prototyping', logo: '/tools/figma.svg' },
+  { name: 'Framer', use: 'Interactive sites', logo: '/tools/framer.svg' },
+  { name: 'Webflow', use: 'No-code web builds', logo: '/tools/webflow.svg' },
+  { name: 'Adobe Photoshop', use: 'Image & composition', logo: '/tools/photoshop.svg' },
+  { name: 'Adobe Illustrator', use: 'Vector & brand assets', logo: '/tools/illustrator.svg' },
+  { name: 'Canva', use: 'Rapid social content', logo: '/tools/canva.svg' },
 ]
 
 export const skills = [

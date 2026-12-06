@@ -74,15 +74,45 @@ export function Hero() {
 
         <div className="fade-up relative lg:col-span-5" style={{ animationDelay: '400ms' }}>
           <HeroParallax>
-            <div className="float-slow relative aspect-square w-full lg:scale-150">
-              <Image
-                src="/hero-composition.png"
-                alt="Floating 3D design objects: a glass UI card, a violet ring, a pen tool curve, and color swatches"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-contain mix-blend-multiply"
+            <div className="relative mx-auto w-full max-w-[420px] lg:ml-auto lg:max-w-[440px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 -z-10 rounded-[2.75rem] bg-gradient-to-tr from-primary/20 via-lavender/45 to-transparent blur-2xl"
               />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-primary/25 bg-lavender/20"
+              />
+
+              <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-ink/10 bg-lavender/20 shadow-2xl shadow-ink/15">
+                <div className="h-full w-full transition-transform duration-1000 ease-out group-hover:scale-105">
+                  <div className="relative h-full w-full origin-[83%_100%] scale-[1.65]">
+                    <Image
+                      src={profile.heroImage}
+                      alt={`${profile.name}, ${profile.role}`}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 440px, 90vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent"
+                />
+
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-ink-foreground/15 bg-ink/80 px-4 py-3 text-ink-foreground shadow-lg backdrop-blur-md">
+                  <div>
+                    <p className="font-display text-sm font-semibold tracking-tight">{profile.name}</p>
+                    <p className="text-xs text-lavender">{profile.role}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-primary px-3 py-1 font-display text-[11px] font-medium uppercase tracking-wider text-primary-foreground">
+                    4+ Yrs
+                  </span>
+                </div>
+              </div>
             </div>
           </HeroParallax>
         </div>

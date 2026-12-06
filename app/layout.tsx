@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Shivani Sinha — UI/UX & Graphic Designer',
     description: 'Designing digital experiences that inspire.',
     type: 'website',
-    images: ['/hero-composition.png'],
+    images: ['/profile/home_img.jpeg'],
   },
   generator: 'v0.app',
   icons: {

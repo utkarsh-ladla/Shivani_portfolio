@@ -1,10 +1,39 @@
+import Image from 'next/image'
+import {
+  Accessibility,
+  CheckCircle2,
+  Compass,
+  Frame,
+  Layers,
+  LayoutGrid,
+  Megaphone,
+  Palette,
+  Play,
+  Search,
+  Share2,
+  SlidersHorizontal,
+  Type,
+  type LucideIcon,
+} from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SectionLabel } from '@/components/section-label'
 import { skills, tools } from '@/lib/portfolio-data'
+import { cn } from '@/lib/utils'
 
-function initials(name: string) {
-  const word = name.replace('Adobe ', '')
-  return word.slice(0, 2)
+const skillIcons: Record<string, { icon: LucideIcon; color: string }> = {
+  'User Research': { icon: Search, color: 'text-sky-400' },
+  'Journey Mapping': { icon: Compass, color: 'text-emerald-400' },
+  Wireframing: { icon: Frame, color: 'text-amber-400' },
+  Prototyping: { icon: Play, color: 'text-violet-400' },
+  'Information Architecture': { icon: Layers, color: 'text-cyan-400' },
+  'Visual Hierarchy': { icon: SlidersHorizontal, color: 'text-pink-400' },
+  Typography: { icon: Type, color: 'text-rose-400' },
+  'Brand Identity': { icon: Palette, color: 'text-fuchsia-400' },
+  'Social Media Design': { icon: Share2, color: 'text-indigo-400' },
+  'Campaign Design': { icon: Megaphone, color: 'text-orange-400' },
+  'Usability Testing': { icon: CheckCircle2, color: 'text-teal-400' },
+  'Design Systems': { icon: LayoutGrid, color: 'text-lavender' },
+  'Accessibility (WCAG)': { icon: Accessibility, color: 'text-lime-400' },
 }
 
 function SkillRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
@@ -12,15 +41,28 @@ function SkillRow({ items, reverse = false }: { items: string[]; reverse?: boole
   return (
     <div className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <ul className="marquee-track flex w-max gap-3" data-reverse={reverse}>
-        {loop.map((skill, i) => (
-          <li
-            key={`${skill}-${i}`}
-            aria-hidden={i >= items.length ? 'true' : undefined}
-            className="whitespace-nowrap rounded-full border border-ink-foreground/15 px-6 py-3 font-display text-lg text-ink-foreground transition-colors duration-300 hover:border-lavender hover:bg-lavender hover:text-ink"
-          >
-            {skill}
-          </li>
-        ))}
+        {loop.map((skill, i) => {
+          const entry = skillIcons[skill]
+          const Icon = entry?.icon
+          return (
+            <li
+              key={`${skill}-${i}`}
+              aria-hidden={i >= items.length ? 'true' : undefined}
+              className="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-ink-foreground/15 px-5 py-3 font-display text-lg text-ink-foreground transition-colors duration-300 hover:border-lavender hover:bg-lavender hover:text-ink"
+            >
+              {Icon && (
+                <Icon
+                  aria-hidden="true"
+                  className={cn(
+                    'size-4 shrink-0 transition-colors duration-300 group-hover:text-ink',
+                    entry.color,
+                  )}
+                />
+              )}
+              {skill}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
@@ -42,8 +84,14 @@ export function Toolkit() {
           {tools.map((tool, i) => (
             <Reveal as="li" key={tool.name} delay={i * 70}>
               <div className="group flex h-full flex-col gap-8 rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 p-5 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:border-primary hover:bg-primary">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-lavender font-display text-lg font-bold text-ink transition-transform duration-500 group-hover:rotate-6">
-                  {initials(tool.name)}
+                <span className="flex size-12 items-center justify-center rounded-2xl border border-ink-foreground/10 bg-ink/80 p-2.5 transition-transform duration-500 group-hover:rotate-6">
+                  <Image
+                    src={tool.logo}
+                    alt={`${tool.name} logo`}
+                    width={28}
+                    height={28}
+                    className="size-7 object-contain"
+                  />
                 </span>
                 <div className="flex flex-col gap-1">
                   <p className="font-display font-semibold">{tool.name}</p>
