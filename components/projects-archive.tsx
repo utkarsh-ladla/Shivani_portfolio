@@ -11,6 +11,7 @@ const categoryFilters = [
   { id: 'all', label: 'All Projects' },
   { id: 'ui-ux', label: 'UI/UX', match: ['UI/UX Design', 'Product Design', 'Dashboard UI'] },
   { id: 'web', label: 'Web Design', match: ['Web Design', 'Website Design'] },
+  { id: 'wireframe', label: 'Wireframes', match: ['Wireframe', 'Wireframing'] },
   { id: 'branding', label: 'Branding & Logo', match: ['Branding', 'Logo', 'Brand Identity'] },
   { id: 'digital', label: 'Digital Design', match: ['Graphic Design', 'Visual Communication', 'Digital Design'] },
 ] as const

@@ -114,6 +114,7 @@ function ProjectCard({
 export function SelectedWork() {
   const [activeProject, setActiveProject] = useState<Project | null>(null)
   const [activeTab, setActiveTab] = useState(0)
+  const featuredProjects = projects.filter((project) => !project.archiveOnly)
 
   useEffect(() => {
     if (!activeProject) return
@@ -148,13 +149,13 @@ export function SelectedWork() {
           </Reveal>
           <Reveal delay={150}>
             <p className="font-display text-sm uppercase tracking-[0.25em] text-ink-foreground/60">
-              {String(projects.length).padStart(2, '0')} Projects
+              {String(featuredProjects.length).padStart(2, '0')} Projects
             </p>
           </Reveal>
         </div>
 
         <ul className="grid gap-x-8 gap-y-16 lg:grid-cols-12">
-          {projects.map((project, i) => {
+          {featuredProjects.map((project, i) => {
             const isLogoStrip = project.title === 'Brand & Logo Identity' && project.designs?.length
             if (isLogoStrip) {
               return (

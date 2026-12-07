@@ -42,6 +42,7 @@ export type Project = {
   href: string
   liveUrl?: string
   year: string
+  archiveOnly?: boolean
   designs?: ProjectDesign[]
 }
 
@@ -202,6 +203,139 @@ export const projects: Project[] = [
     imageAlt: 'Collage of social media campaign graphics and promotional posters',
     href: 'https://www.behance.net/shivanisinha13',
     year: '2024',
+  },
+  {
+    title: 'Desktop Wireframe I',
+    subtitle: 'Layout Exploration',
+    categories: ['Wireframe'],
+    description:
+      'Low-fidelity desktop wireframe exploring page hierarchy, section pacing, and content grid structure.',
+    image: '/projects/wireframe/desktop-1-v1.png',
+    imageAlt: 'Desktop wireframe layout exploration version 1',
+    href: '/wireframe/Desktop - 1 (1).pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/desktop-1-v1.png',
+        pdfUrl: '/wireframe/Desktop - 1 (1).pdf',
+      },
+    ],
+  },
+  {
+    title: 'Desktop Wireframe II',
+    subtitle: 'Layout Iteration',
+    categories: ['Wireframe'],
+    description:
+      'Refined desktop wireframe iteration detailing component placement, navigation flow, and visual balance.',
+    image: '/projects/wireframe/desktop-1-v2.png',
+    imageAlt: 'Desktop wireframe layout exploration version 2',
+    href: '/wireframe/Desktop - 1 (2).pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/desktop-1-v2.png',
+        pdfUrl: '/wireframe/Desktop - 1 (2).pdf',
+      },
+    ],
+  },
+  {
+    title: 'Desktop Wireframe III',
+    subtitle: 'Full Page Architecture',
+    categories: ['Wireframe'],
+    description:
+      'Comprehensive long-form desktop wireframe mapping full-page information architecture and user flow.',
+    image: '/projects/wireframe/desktop-2.png',
+    imageAlt: 'Full page desktop wireframe architecture',
+    href: '/wireframe/Desktop - 2.pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/desktop-2.png',
+        pdfUrl: '/wireframe/Desktop - 2.pdf',
+      },
+    ],
+  },
+  {
+    title: 'Homepage Wireframe',
+    subtitle: 'Structure & Flow',
+    categories: ['Wireframe'],
+    description:
+      'Homepage wireframe blueprint organizing hero messaging, featured sections, and conversion touchpoints.',
+    image: '/projects/wireframe/homepage.png',
+    imageAlt: 'Homepage wireframe structure and flow',
+    href: '/wireframe/homepage.pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/homepage.png',
+        pdfUrl: '/wireframe/homepage.pdf',
+      },
+    ],
+  },
+  {
+    title: 'Homepage Design Wireframe',
+    subtitle: 'Visual Hierarchy',
+    categories: ['Wireframe'],
+    description:
+      'Mid-fidelity homepage wireframe bridging structural layout blocks with visual hierarchy and content density.',
+    image: '/projects/wireframe/hp-design.png',
+    imageAlt: 'Homepage design wireframe visual hierarchy',
+    href: '/wireframe/hp design.pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/hp-design.png',
+        pdfUrl: '/wireframe/hp design.pdf',
+      },
+    ],
+  },
+  {
+    title: 'Post Page Wireframe',
+    subtitle: 'Content & Detail View',
+    categories: ['Wireframe'],
+    description:
+      'Article and post detail wireframe designed for clean readability, metadata clarity, and related content.',
+    image: '/projects/wireframe/post-page.png',
+    imageAlt: 'Post page wireframe content and detail view',
+    href: '/wireframe/post page.pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Wireframe',
+        image: '/projects/wireframe/post-page.png',
+        pdfUrl: '/wireframe/post page.pdf',
+      },
+    ],
+  },
+  {
+    title: 'Project Brief',
+    subtitle: 'Wireframe Specification',
+    categories: ['Wireframe'],
+    description:
+      'Project brief and structural specification outlining goals, scope, and core requirements behind the wireframes.',
+    image: '/projects/wireframe/project-brief.png',
+    imageAlt: 'Project brief and wireframe specification document',
+    href: '/wireframe/Project Brief.pdf',
+    year: '2025',
+    archiveOnly: true,
+    designs: [
+      {
+        label: 'Brief',
+        image: '/projects/wireframe/project-brief.png',
+        pdfUrl: '/wireframe/Project Brief.pdf',
+      },
+    ],
   },
 ]
 
