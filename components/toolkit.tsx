@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import {
   Accessibility,
+  Bot,
   CheckCircle2,
   Compass,
   Frame,
@@ -12,7 +13,9 @@ import {
   Search,
   Share2,
   SlidersHorizontal,
+  Sparkles,
   Type,
+  Wand2,
   type LucideIcon,
 } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
@@ -34,6 +37,9 @@ const skillIcons: Record<string, { icon: LucideIcon; color: string }> = {
   'Usability Testing': { icon: CheckCircle2, color: 'text-teal-400' },
   'Design Systems': { icon: LayoutGrid, color: 'text-lavender' },
   'Accessibility (WCAG)': { icon: Accessibility, color: 'text-lime-400' },
+  'AI-Assisted Design': { icon: Sparkles, color: 'text-purple-400' },
+  'Generative AI': { icon: Wand2, color: 'text-sky-300' },
+  'Prompt Engineering': { icon: Bot, color: 'text-emerald-300' },
 }
 
 function SkillRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {

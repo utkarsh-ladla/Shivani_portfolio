@@ -427,6 +427,9 @@ export const skills = [
   'Usability Testing',
   'Design Systems',
   'Accessibility (WCAG)',
+  'AI-Assisted Design',
+  'Generative AI',
+  'Prompt Engineering',
 ]
 
 export const certifications = [
