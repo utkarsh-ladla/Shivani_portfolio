@@ -47,20 +47,26 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Loosers Marketing Agency',
-    subtitle: 'Website Redesign',
-    categories: ['UI/UX Design', 'Web Design'],
+    title: 'Palms & Pebbles',
+    subtitle: 'Website & Mobile UI Design',
+    categories: ['UI/UX Design', 'Website Design'],
     description:
-      'A modern agency website experience focused on visual storytelling, intuitive navigation, service presentation, and brand consistency.',
-    image: '/projects/loosers-agency.png',
-    imageAlt: 'Loosers Marketing Agency website design preview',
-    href: '/website_design/LOOSERS.pdf',
+      'A responsive hospitality and lifestyle website crafted for both desktop and mobile experiences with warm visual storytelling and intuitive navigation.',
+    image: '/projects/palms-and-pebbles.png',
+    imageAlt: 'Palms & Pebbles website design preview',
+    href: '/website_design/palm and pebbles (1).pdf',
+    liveUrl: 'https://www.palmsandpebbles.com/#about',
     year: '2026',
     designs: [
       {
         label: 'Desktop',
-        image: '/projects/loosers-agency.png',
-        pdfUrl: '/website_design/LOOSERS.pdf',
+        image: '/projects/palms-and-pebbles.png',
+        pdfUrl: '/website_design/palm and pebbles (1).pdf',
+      },
+      {
+        label: 'Mobile',
+        image: '/projects/palms-and-pebbles-mobile.png',
+        pdfUrl: '/website_design/palm and pebbles Mobile (1).pdf',
       },
     ],
   },
@@ -131,37 +137,20 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Gaming Dashboard',
-    subtitle: 'UI Design',
-    categories: ['Product Design', 'Dashboard UI'],
+    title: 'Loosers Marketing Agency',
+    subtitle: 'Website Redesign',
+    categories: ['UI/UX Design', 'Web Design'],
     description:
-      'A modern dashboard interface concept focusing on information architecture, usability, and a clean gaming-inspired visual language.',
-    image: '/projects/gaming-dashboard.png',
-    imageAlt: 'Dark gaming admin dashboard with player statistics and leaderboards',
-    href: 'https://www.behance.net/',
-    year: '2025',
-  },
-  {
-    title: 'Palms & Pebbles',
-    subtitle: 'Website & Mobile UI Design',
-    categories: ['UI/UX Design', 'Website Design'],
-    description:
-      'A responsive hospitality and lifestyle website crafted for both desktop and mobile experiences with warm visual storytelling and intuitive navigation.',
-    image: '/projects/palms-and-pebbles.png',
-    imageAlt: 'Palms & Pebbles website design preview',
-    href: '/website_design/palm and pebbles (1).pdf',
-    liveUrl: 'https://www.palmsandpebbles.com/#about',
+      'A modern agency website experience focused on visual storytelling, intuitive navigation, service presentation, and brand consistency.',
+    image: '/projects/loosers-agency.png',
+    imageAlt: 'Loosers Marketing Agency website design preview',
+    href: '/website_design/LOOSERS.pdf',
     year: '2026',
     designs: [
       {
         label: 'Desktop',
-        image: '/projects/palms-and-pebbles.png',
-        pdfUrl: '/website_design/palm and pebbles (1).pdf',
-      },
-      {
-        label: 'Mobile',
-        image: '/projects/palms-and-pebbles-mobile.png',
-        pdfUrl: '/website_design/palm and pebbles Mobile (1).pdf',
+        image: '/projects/loosers-agency.png',
+        pdfUrl: '/website_design/LOOSERS.pdf',
       },
     ],
   },
@@ -204,17 +193,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Caterspoint',
-    subtitle: 'Healthy Food Brand',
-    categories: ['Graphic Design', 'Branding'],
-    description:
-      'A creative visual branding project featuring food promotions, social media campaigns, marketing creatives, and product-focused designs.',
-    image: '/projects/caterspoint.png',
-    imageAlt: 'Caterspoint healthy food brand social posts and brand cards',
-    href: 'https://www.behance.net/',
-    year: '2024',
-  },
-  {
     title: 'Social Media & Brand Campaigns',
     subtitle: 'Campaign Collection',
     categories: ['Graphic Design', 'Visual Communication'],
@@ -222,7 +200,7 @@ export const projects: Project[] = [
       'A collection of creative campaigns, promotional graphics, and engaging brand communication.',
     image: '/projects/social-campaigns.png',
     imageAlt: 'Collage of social media campaign graphics and promotional posters',
-    href: 'https://www.behance.net/',
+    href: 'https://www.behance.net/shivanisinha13',
     year: '2024',
   },
 ]
