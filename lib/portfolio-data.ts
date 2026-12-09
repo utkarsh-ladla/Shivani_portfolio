@@ -138,6 +138,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: 'Caterspoint',
+    subtitle: 'Brand & Graphic Design',
+    categories: ['Graphic Design', 'Branding', 'Digital Design'],
+    description:
+      'A complete graphic design project for Caterspoint — covering brand visuals, promotional creatives, and digital assets.',
+    image: '/projects/caterspoint.png',
+    imageAlt: 'Caterspoint brand and graphic design preview',
+    href: '/graphic_design/caterspoint.pdf',
+    year: '2026',
+    designs: [
+      {
+        label: 'Showcase',
+        image: '/projects/caterspoint.png',
+        pdfUrl: '/graphic_design/caterspoint.pdf',
+      },
+    ],
+  },
+  {
     title: 'Loosers Marketing Agency',
     subtitle: 'Website Redesign',
     categories: ['UI/UX Design', 'Web Design'],
@@ -190,6 +208,29 @@ export const projects: Project[] = [
         label: 'Successive',
         image: '/company_logo/successive.jpeg',
         pdfUrl: '/company_logo/successive.jpeg',
+      },
+    ],
+  },
+  {
+    title: 'Maison AI',
+    subtitle: 'AI-Generated E-Commerce Website',
+    categories: ['AI Design', 'UI/UX Design', 'Website Design'],
+    description:
+      'A premium e-commerce website designed using Figma AI (Figma Make). Covers the full AI-assisted design workflow — from prompting to final output — with a detailed case study on the design decisions and process.',
+    image: '/projects/graphic-portfolio-2026-cover.png',
+    imageAlt: 'Maison AI — Figma AI generated premium e-commerce website design',
+    href: '/ai/ai.pdf',
+    year: '2026',
+    designs: [
+      {
+        label: 'AI Design',
+        image: '/projects/graphic-portfolio-2026-cover.png',
+        pdfUrl: '/ai/ai.pdf',
+      },
+      {
+        label: 'Case Study',
+        image: '/projects/graphic-portfolio-2026-cover.png',
+        pdfUrl: '/ai/case studiesMaison ai.pdf',
       },
     ],
   },

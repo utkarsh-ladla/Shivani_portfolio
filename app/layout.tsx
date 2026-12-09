@@ -1,13 +1,38 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { DM_Sans, Syne, Outfit, Dancing_Script } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const spaceGrotesk = Space_Grotesk({
+// Body text — clean, humanist, highly readable
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-sans',
   display: 'swap',
+  weight: ['300', '400', '500', '600'],
+})
+
+// Display / headings — geometric, ultra-bold, editorial
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
+})
+
+// Nav / UI labels — modern grotesque
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-ui',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+})
+
+// Signature / logo — elegant cursive handwriting
+const dancingScript = Dancing_Script({
+  subsets: ['latin'],
+  variable: '--font-signature',
+  display: 'swap',
+  weight: ['600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -52,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} bg-background`}>
+    <html lang="en" className={`${dmSans.variable} ${syne.variable} ${outfit.variable} ${dancingScript.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

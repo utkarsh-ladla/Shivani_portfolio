@@ -5,8 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: var(--font-sans), 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-display), 'Syne', system-ui, sans-serif;
+  --font-ui: var(--font-ui), 'Outfit', system-ui, sans-serif;
+  --font-signature: var(--font-signature), 'Dancing Script', cursive;
 
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -177,6 +179,7 @@
 }
 .marquee-track[data-reverse='true'] {
   animation-direction: reverse;
+  animation-duration: 32s;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;

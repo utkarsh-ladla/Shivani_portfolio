@@ -14,6 +14,7 @@ const categoryFilters = [
   { id: 'wireframe', label: 'Wireframes', match: ['Wireframe', 'Wireframing'] },
   { id: 'branding', label: 'Branding & Logo', match: ['Branding', 'Logo', 'Brand Identity'] },
   { id: 'digital', label: 'Digital Design', match: ['Graphic Design', 'Visual Communication', 'Digital Design'] },
+  { id: 'ai', label: 'AI Design', match: ['AI Design'] },
 ] as const
 
 type FilterId = (typeof categoryFilters)[number]['id']
@@ -67,8 +68,12 @@ export function ProjectsArchive() {
             Back to Home
           </Link>
 
-          <Link href="/" className="font-display text-xl font-bold tracking-tight text-ink-foreground">
-            SHIVANI<span className="text-primary">.</span>
+          <Link
+            href="/"
+            style={{ fontFamily: 'var(--font-signature)', fontSize: '1.75rem', fontWeight: 700 }}
+            className="text-ink-foreground"
+          >
+            Shivani<span className="text-primary">.</span>
           </Link>
         </div>
       </header>
@@ -143,14 +148,38 @@ export function ProjectsArchive() {
                         onClick={() => openDesign(project)}
                         className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl bg-ink-foreground/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
-                        <Image
-                          src={project.image}
-                          alt={project.imageAlt}
-                          fill
-                          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 95vw"
-                          style={{ objectPosition: 'top center' }}
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
+                        {project.categories.includes('AI Design') ? (
+                          <div className="absolute inset-0 overflow-hidden">
+                            <iframe
+                              src={`${project.href}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&view=FitH`}
+                              title={project.imageAlt}
+                              scrolling="no"
+                              tabIndex={-1}
+                              aria-hidden="true"
+                              style={{
+                                pointerEvents: 'none',
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                /* render at full size then scale down to fit card */
+                                width: 'calc(100% / 0.4 + 20px)', /* +20px clips the scrollbar */
+                                height: 'calc(100% / 0.4)',
+                                transform: 'scale(0.4)',
+                                transformOrigin: 'top left',
+                                border: 'none',
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <Image
+                            src={project.image}
+                            alt={project.imageAlt}
+                            fill
+                            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 95vw"
+                            style={{ objectPosition: 'top center' }}
+                            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                          />
+                        )}
                         <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/25" />
                         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground opacity-0 transition-all duration-300 group-hover:opacity-100">
                           Preview Design
@@ -329,6 +358,13 @@ export function ProjectsArchive() {
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-ink-foreground/5 p-4 md:p-6">
+              {activeProject.categories.includes('AI Design') ? (
+                <iframe
+                  src={activeDesign.pdfUrl}
+                  title={`${activeProject.title} ${activeDesign.label}`}
+                  className="h-full min-h-[70vh] w-full rounded-2xl border border-ink-foreground/10"
+                />
+              ) : (
               <div
                 className={cn(
                   'mx-auto overflow-hidden rounded-2xl border border-ink-foreground/10 bg-white shadow-xl',
@@ -349,6 +385,7 @@ export function ProjectsArchive() {
                   )}
                 />
               </div>
+              )}
             </div>
           </div>
         </div>
