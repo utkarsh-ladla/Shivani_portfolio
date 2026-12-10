@@ -213,24 +213,24 @@ export const projects: Project[] = [
   },
   {
     title: 'Maison AI',
-    subtitle: 'AI-Generated E-Commerce Website',
+    subtitle: 'AI-Assisted Design Project',
     categories: ['AI Design', 'UI/UX Design', 'Website Design'],
     description:
-      'A premium e-commerce website designed using Figma AI (Figma Make). Covers the full AI-assisted design workflow — from prompting to final output — with a detailed case study on the design decisions and process.',
+      'A design project created with AI assistance using Figma AI (Figma Make). Includes the full AI-assisted design output and a detailed case study on the workflow, prompting strategies, and design decisions.',
     image: '/projects/graphic-portfolio-2026-cover.png',
-    imageAlt: 'Maison AI — Figma AI generated premium e-commerce website design',
-    href: '/ai/ai.pdf',
+    imageAlt: 'Maison AI — AI-assisted design project',
+    href: '/ai/case studiesMaison ai.pdf',
     year: '2026',
     designs: [
-      {
-        label: 'AI Design',
-        image: '/projects/graphic-portfolio-2026-cover.png',
-        pdfUrl: '/ai/ai.pdf',
-      },
       {
         label: 'Case Study',
         image: '/projects/graphic-portfolio-2026-cover.png',
         pdfUrl: '/ai/case studiesMaison ai.pdf',
+      },
+      {
+        label: 'AI Design',
+        image: '/projects/graphic-portfolio-2026-cover.png',
+        pdfUrl: '/ai/ai.pdf',
       },
     ],
   },

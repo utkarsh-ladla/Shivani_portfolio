@@ -151,7 +151,7 @@ export function ProjectsArchive() {
                         {project.categories.includes('AI Design') ? (
                           <div className="absolute inset-0 overflow-hidden">
                             <iframe
-                              src={`${project.href}#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&view=FitH`}
+                              src={`/ai/case studiesMaison ai.pdf#toolbar=0&navpanes=0&scrollbar=0&statusbar=0&messages=0&view=FitH`}
                               title={project.imageAlt}
                               scrolling="no"
                               tabIndex={-1}
@@ -161,8 +161,7 @@ export function ProjectsArchive() {
                                 position: 'absolute',
                                 top: 0,
                                 left: 0,
-                                /* render at full size then scale down to fit card */
-                                width: 'calc(100% / 0.4 + 20px)', /* +20px clips the scrollbar */
+                                width: 'calc(100% / 0.4 + 20px)',
                                 height: 'calc(100% / 0.4)',
                                 transform: 'scale(0.4)',
                                 transformOrigin: 'top left',
