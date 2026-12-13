@@ -129,6 +129,7 @@ export const projects: Project[] = [
     imageAlt: 'Graphic Portfolio 2026 -Caterspoint and branding creatives',
     href: '/graphic_design/2026 graphic portfolio.pdf',
     year: '2026',
+    archiveOnly: true,
     designs: [
       {
         label: 'Showcase',
@@ -147,6 +148,7 @@ export const projects: Project[] = [
     imageAlt: 'Caterspoint brand and graphic design preview',
     href: '/graphic_design/caterspoint.pdf',
     year: '2026',
+    archiveOnly: true,
     designs: [
       {
         label: 'Showcase',
@@ -221,6 +223,7 @@ export const projects: Project[] = [
     imageAlt: 'Maison AI — AI-assisted design project',
     href: '/ai/case studiesMaison ai.pdf',
     year: '2026',
+    archiveOnly: true,
     designs: [
       {
         label: 'Case Study',
