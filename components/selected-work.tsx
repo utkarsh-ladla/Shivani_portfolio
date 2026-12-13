@@ -162,41 +162,126 @@ export function SelectedWork() {
           </p>
         </Reveal>
 
-        {/* ── Mobile cards ── */}
-        <div className="flex flex-col gap-5 md:hidden">
-          {featuredProjects.map((project, i) => (
-            <Reveal key={project.title} delay={i * 50}>
-              <button
-                type="button"
-                onClick={() => project.designs?.length ? openDesign(project) : window.open(project.href, '_blank')}
-                className="group w-full overflow-hidden rounded-2xl border border-ink-foreground/10 bg-ink-foreground/[0.03] text-left transition-colors hover:border-primary/50"
+        {/* ── Mobile vertical accordion strips ── */}
+        <div className="flex flex-col gap-3 md:hidden">
+          {featuredProjects.map((project, i) => {
+            const isActive = i === activeIndex
+            return (
+              <div
+                key={project.title}
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  if (!isActive) {
+                    setActiveIndex(i)
+                  } else if (project.designs?.length) {
+                    openDesign(project)
+                  } else {
+                    window.open(project.href, '_blank')
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    if (!isActive) {
+                      setActiveIndex(i)
+                    } else if (project.designs?.length) {
+                      openDesign(project)
+                    } else {
+                      window.open(project.href, '_blank')
+                    }
+                  }
+                }}
+                className={cn(
+                  'group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-white/[0.06] text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  isActive ? 'h-[340px]' : 'h-[68px]',
+                )}
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden">
-                  <img
-                    src={project.image} alt={project.imageAlt}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
-                  <div className="absolute bottom-3 left-3 flex flex-wrap gap-1">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className={cn(
+                    'absolute inset-0 h-full w-full object-cover object-top transition-all duration-700',
+                    isActive ? 'scale-[1.02] brightness-75' : 'scale-105 brightness-40',
+                  )}
+                />
+
+                <div
+                  className={cn(
+                    'absolute inset-0 bg-gradient-to-t transition-opacity duration-500',
+                    isActive
+                      ? 'from-black/95 via-black/55 to-black/15'
+                      : 'from-black/80 via-black/50 to-black/30',
+                  )}
+                />
+
+                {/* Collapsed: horizontal strip title */}
+                <div
+                  className={cn(
+                    'absolute inset-0 flex items-center px-5 transition-opacity duration-300',
+                    isActive ? 'pointer-events-none opacity-0' : 'opacity-100',
+                  )}
+                >
+                  <h3 className="font-display text-lg font-bold tracking-tight text-white">
+                    {project.title}
+                  </h3>
+                </div>
+
+                {/* Expanded: full content */}
+                <div
+                  className={cn(
+                    'absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-5 text-left transition-all duration-500',
+                    isActive ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
+                  )}
+                >
+                  <div className="flex w-full flex-wrap items-center gap-1.5">
                     {project.categories.slice(0, 2).map((cat) => (
-                      <span key={cat} className="rounded-full bg-primary/80 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                      <span
+                        key={cat}
+                        className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/75 backdrop-blur-sm"
+                      >
                         {cat}
                       </span>
                     ))}
+                    <span className="ml-auto text-[11px] text-white/45">{project.year}</span>
+                  </div>
+
+                  <p className="text-xs font-medium text-lavender/80">{project.subtitle}</p>
+
+                  <h3 className="font-display text-2xl font-black leading-none tracking-tight text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="line-clamp-3 text-sm leading-relaxed text-white/70">
+                    {project.description}
+                  </p>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-primary/90">
+                      {project.designs?.length ? 'Preview Design' : 'View Project'}
+                      <ArrowUpRight className="size-3.5" />
+                    </span>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                      >
+                        <Globe className="size-3.5" />
+                        Live
+                      </a>
+                    )}
                   </div>
                 </div>
-                <div className="p-4">
-                  <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-widest text-lavender/70">{project.subtitle}</p>
-                  <h3 className="font-display text-lg font-bold text-ink-foreground">{project.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-foreground/55">{project.description}</p>
-                  <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary">
-                    {project.designs?.length ? 'Preview Design' : 'View Project'}
-                    <ArrowUpRight className="size-3.5" />
-                  </div>
-                </div>
-              </button>
-            </Reveal>
-          ))}
+              </div>
+            )
+          })}
+
+          <p className="mt-1 text-center text-[11px] tracking-wide text-ink-foreground/35">
+            Tap a strip to expand &nbsp;·&nbsp; Tap again to open
+          </p>
         </div>
 
         {/* View all */}
